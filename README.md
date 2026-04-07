@@ -1,6 +1,6 @@
 # NTASK — Nothing Phone Todo App
 
-> A Nothing Phone 2a Pro signature-style task manager PWA. Dot-matrix typography, Glyph red accents, dark/light mode, fully offline-capable.
+> A Nothing Phone 2a Plus signature-style task manager PWA. Dot-matrix typography, Glyph red accents, dark/light mode, fully offline-capable.
 
 ![NTASK Preview](icon-512.svg)
 
@@ -91,4 +91,4 @@ nothing-todo/
 
 ---
 
-Built with Nothing signature style. Made for Nothing Phone 2a Pro.
+Built with Nothing signature style. Made for Nothing Phone 2a Plus.
