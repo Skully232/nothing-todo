@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#0a0a0a"/>
+  <!-- outer ring -->
+  <circle cx="256" cy="256" r="200" fill="none" stroke="#ff2d2d" stroke-width="6" opacity="0.8"/>
+  <!-- glyph dots -->
+  <circle cx="256" cy="90" r="8" fill="#ff2d2d"/>
+  <circle cx="256" cy="422" r="8" fill="#ff2d2d"/>
+  <circle cx="90" cy="256" r="8" fill="#ff2d2d"/>
+  <circle cx="422" cy="256" r="8" fill="#ff2d2d"/>
+  <circle cx="141" cy="141" r="5" fill="#ff2d2d" opacity="0.6"/>
+  <circle cx="371" cy="141" r="5" fill="#ff2d2d" opacity="0.6"/>
+  <circle cx="141" cy="371" r="5" fill="#ff2d2d" opacity="0.6"/>
+  <circle cx="371" cy="371" r="5" fill="#ff2d2d" opacity="0.6"/>
+  <!-- center dot -->
+  <circle cx="256" cy="256" r="20" fill="#ff2d2d"/>
+  <circle cx="256" cy="256" r="10" fill="#0a0a0a"/>
+  <!-- N letter -->
+  <text x="256" y="295" font-family="monospace" font-size="80" font-weight="bold" fill="#e8e8e8" text-anchor="middle" letter-spacing="2">N</text>
+</svg>

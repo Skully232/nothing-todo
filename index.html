@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NTASK" />
+  <meta name="description" content="Nothing-style Todo App for Nothing Phone 2a Pro" />
+  <title>NTASK — Nothing Todo</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Glyph ambient background -->
+  <div class="glyph-bg">
+    <div class="glyph-dot" style="--x:12%;--y:8%;--s:3px;--d:0s"></div>
+    <div class="glyph-dot" style="--x:88%;--y:14%;--s:2px;--d:0.4s"></div>
+    <div class="glyph-dot" style="--x:5%;--y:45%;--s:4px;--d:0.8s"></div>
+    <div class="glyph-dot" style="--x:94%;--y:60%;--s:2px;--d:1.2s"></div>
+    <div class="glyph-dot" style="--x:50%;--y:95%;--s:3px;--d:1.6s"></div>
+    <div class="glyph-line" style="--x:0%;--y:30%;--w:60px;--d:0.2s"></div>
+    <div class="glyph-line" style="--x:75%;--y:75%;--w:40px;--d:1s"></div>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <div class="nothing-logo">
+          <span class="logo-dot"></span>
+          <span class="logo-text">N</span>
+        </div>
+        <div class="title-block">
+          <h1 class="app-title">NTASK</h1>
+          <span class="app-sub">NOTHING PHONE 2A PRO</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <span class="theme-icon" id="themeIcon">◑</span>
+        </button>
+        <button class="icon-btn" id="statsBtn" aria-label="Stats">
+          <span>◈</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- GLYPH STREAK BAR -->
+    <div class="streak-bar" id="streakBar">
+      <div class="streak-dots" id="streakDots"></div>
+      <span class="streak-label" id="streakLabel">STREAK: <strong id="streakCount">0</strong> DAYS</span>
+    </div>
+
+    <!-- FILTER TABS -->
+    <nav class="filter-nav">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="active">ACTIVE</button>
+      <button class="filter-btn" data-filter="done">DONE</button>
+      <button class="filter-btn" data-filter="focus">⬡ FOCUS</button>
+    </nav>
+
+    <!-- STATS PANEL (hidden by default) -->
+    <div class="stats-panel" id="statsPanel">
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="stat-val" id="statTotal">0</span>
+          <span class="stat-key">TOTAL</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val" id="statDone">0</span>
+          <span class="stat-key">DONE</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val" id="statFocus">0</span>
+          <span class="stat-key">FOCUS</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val" id="statOverdue">0</span>
+          <span class="stat-key">OVERDUE</span>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+        <span class="progress-label" id="progressLabel">0% COMPLETE</span>
+      </div>
+    </div>
+
+    <!-- ADD TASK -->
+    <div class="add-section">
+      <div class="add-row">
+        <input
+          class="task-input"
+          id="taskInput"
+          type="text"
+          placeholder="add new task_"
+          maxlength="120"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="add-btn" id="addBtn" aria-label="Add task">
+          <span class="add-icon">+</span>
+        </button>
+      </div>
+      <div class="meta-row">
+        <select class="meta-select" id="prioritySelect">
+          <option value="none">— priority</option>
+          <option value="high">🔴 HIGH</option>
+          <option value="mid">🟡 MID</option>
+          <option value="low">🟢 LOW</option>
+        </select>
+        <select class="meta-select" id="categorySelect">
+          <option value="none">— category</option>
+          <option value="work">WORK</option>
+          <option value="personal">PERSONAL</option>
+          <option value="study">STUDY</option>
+          <option value="health">HEALTH</option>
+          <option value="other">OTHER</option>
+        </select>
+        <input class="meta-date" id="dueDateInput" type="date" title="Due date" />
+        <button class="voice-btn" id="voiceBtn" title="Voice input">🎙</button>
+      </div>
+    </div>
+
+    <!-- TASK LIST -->
+    <main class="task-list" id="taskList">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-glyph">⬡</div>
+        <p>NO TASKS YET<br/><span>TAP + TO BEGIN</span></p>
+      </div>
+    </main>
+
+    <!-- BOTTOM BAR -->
+    <footer class="bottom-bar">
+      <button class="foot-btn" id="clearDoneBtn">CLEAR DONE</button>
+      <span class="task-count" id="taskCountLabel">0 TASKS</span>
+      <button class="foot-btn" id="exportBtn">EXPORT</button>
+    </footer>
+
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">EDIT TASK</span>
+        <button class="icon-btn" id="modalClose">✕</button>
+      </div>
+      <input class="task-input" id="editInput" type="text" maxlength="120" />
+      <div class="meta-row">
+        <select class="meta-select" id="editPriority">
+          <option value="none">— priority</option>
+          <option value="high">🔴 HIGH</option>
+          <option value="mid">🟡 MID</option>
+          <option value="low">🟢 LOW</option>
+        </select>
+        <select class="meta-select" id="editCategory">
+          <option value="none">— category</option>
+          <option value="work">WORK</option>
+          <option value="personal">PERSONAL</option>
+          <option value="study">STUDY</option>
+          <option value="health">HEALTH</option>
+          <option value="other">OTHER</option>
+        </select>
+        <input class="meta-date" id="editDate" type="date" />
+      </div>
+      <div class="modal-actions">
+        <button class="modal-save" id="modalSave">SAVE</button>
+        <button class="modal-delete" id="modalDelete">DELETE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
